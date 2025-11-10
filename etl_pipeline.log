@@ -1,0 +1,595 @@
+2025-10-28 04:00:33,008 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:00:33,009 [INFO] Existing sync log found.
+2025-10-28 04:00:33,010 [INFO] Extracting data from CSV files...
+2025-10-28 04:00:33,020 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:00:33,023 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:00:33,027 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:00:33,030 [INFO] Loaded 5 rows from sales.csv
+2025-10-28 04:00:33,042 [INFO] Data extraction complete.
+2025-10-28 04:00:33,043 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 95, in run_etl
+    last_sales_sync = read_last_sync("fact_sales")
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 58, in read_last_sync
+    df = pd.read_csv(SYNC_LOG_PATH)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1898, in _make_engine
+    return mapping[engine](f, **self.options)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\c_parser_wrapper.py", line 93, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "parsers.pyx", line 581, in pandas._libs.parsers.TextReader.__cinit__
+pandas.errors.EmptyDataError: No columns to parse from file
+2025-10-28 04:00:33,050 [INFO]  Database session closed.
+2025-10-28 04:00:33,050 [INFO]  ETL job finished.
+
+2025-10-28 04:03:46,646 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:03:46,646 [INFO] Existing sync log found.
+2025-10-28 04:03:46,646 [INFO] Extracting data from CSV files...
+2025-10-28 04:03:46,655 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:03:46,658 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:03:46,662 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:03:46,664 [INFO] Loaded 5 rows from sales.csv
+2025-10-28 04:03:46,677 [INFO] Data extraction complete.
+2025-10-28 04:03:46,681 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 04:03:46,682 [INFO] Transforming and upserting dimension data...
+2025-10-28 04:03:47,000 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 127, in run_etl
+    update_sync_log("categories")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 81, in update_sync_log
+    df.loc[df["table_name"] == table_name, "last_sync"] = datetime.now().isoformat()
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexing.py", line 911, in __setitem__
+    iloc._setitem_with_indexer(indexer, value, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexing.py", line 1847, in _setitem_with_indexer
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: cannot set a frame with no defined index and a scalar
+2025-10-28 04:03:47,005 [INFO]  Database session closed.
+2025-10-28 04:03:47,005 [INFO]  ETL job finished.
+
+2025-10-28 04:03:53,946 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:03:53,947 [INFO] Existing sync log found.
+2025-10-28 04:03:53,948 [INFO] Extracting data from CSV files...
+2025-10-28 04:03:53,954 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:03:53,957 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:03:53,960 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:03:53,962 [INFO] Loaded 5 rows from sales.csv
+2025-10-28 04:03:53,973 [INFO] Data extraction complete.
+2025-10-28 04:03:53,976 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 04:03:53,977 [INFO] Transforming and upserting dimension data...
+2025-10-28 04:03:54,040 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 127, in run_etl
+    update_sync_log("categories")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 81, in update_sync_log
+    df.loc[df["table_name"] == table_name, "last_sync"] = datetime.now().isoformat()
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexing.py", line 911, in __setitem__
+    iloc._setitem_with_indexer(indexer, value, self.name)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexing.py", line 1847, in _setitem_with_indexer
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: cannot set a frame with no defined index and a scalar
+2025-10-28 04:03:54,044 [INFO]  Database session closed.
+2025-10-28 04:03:54,044 [INFO]  ETL job finished.
+
+2025-10-28 04:08:01,967 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:08:01,967 [INFO] Existing sync log found.
+2025-10-28 04:08:01,967 [INFO] Extracting data from CSV files...
+2025-10-28 04:08:01,977 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:08:01,979 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:08:01,983 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:08:01,986 [INFO] Loaded 5 rows from sales.csv
+2025-10-28 04:08:01,986 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:08:01,991 [INFO] Data extraction complete.
+2025-10-28 04:08:01,993 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 04:08:01,993 [INFO] Transforming and upserting dimension data...
+2025-10-28 04:08:02,236 [INFO] Sync log updated for 'categories' at 2025-10-28T04:08:02.230917
+2025-10-28 04:08:02,245 [INFO] Sync log updated for 'products' at 2025-10-28T04:08:02.242349
+2025-10-28 04:08:02,265 [INFO] Sync log updated for 'suppliers' at 2025-10-28T04:08:02.262593
+2025-10-28 04:08:02,286 [INFO] Sync log updated for 'customers' at 2025-10-28T04:08:02.282494
+2025-10-28 04:08:02,295 [INFO] Sync log updated for 'dates' at 2025-10-28T04:08:02.292779
+2025-10-28 04:08:02,296 [INFO] Dimension upserts complete.
+2025-10-28 04:08:02,296 [INFO] Preparing fact table records for load...
+2025-10-28 04:08:02,298 [INFO] Ready to insert 5 fact rows.
+2025-10-28 04:08:02,300 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 174, in run_etl
+    inserted_count = load_fact_sales(fact_rows, session)
+  File "D:\projects\Data Modeling & Storage_new\etl\load.py", line 23, in load_fact_sales
+    existing_ids = {r.sale_id for r in session.execute(select(Fact_Sales.sale_id)).scalars().all()}
+                                                              ^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'Fact_Sales' has no attribute 'sale_id'
+2025-10-28 04:08:02,303 [INFO]  Database session closed.
+2025-10-28 04:08:02,304 [INFO]  ETL job finished.
+
+2025-10-28 04:11:14,834 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:11:14,834 [INFO] Existing sync log found.
+2025-10-28 04:11:14,835 [INFO] Extracting data from CSV files...
+2025-10-28 04:11:14,841 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:11:14,844 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:11:14,847 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:11:14,849 [INFO] Loaded 5 rows from sales.csv
+2025-10-28 04:11:14,850 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:11:14,856 [INFO] Data extraction complete.
+2025-10-28 04:11:14,858 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 04:11:14,858 [INFO] Transforming and upserting dimension data...
+2025-10-28 04:11:15,094 [INFO] Sync log updated for 'categories' at 2025-10-28T04:11:15.089252
+2025-10-28 04:11:15,103 [INFO] Sync log updated for 'products' at 2025-10-28T04:11:15.101293
+2025-10-28 04:11:15,127 [INFO] Sync log updated for 'suppliers' at 2025-10-28T04:11:15.123910
+2025-10-28 04:11:15,148 [INFO] Sync log updated for 'customers' at 2025-10-28T04:11:15.145120
+2025-10-28 04:11:15,157 [INFO] Sync log updated for 'dates' at 2025-10-28T04:11:15.154859
+2025-10-28 04:11:15,157 [INFO] Dimension upserts complete.
+2025-10-28 04:11:15,158 [INFO] Preparing fact table records for load...
+2025-10-28 04:11:15,161 [INFO] Ready to insert 5 fact rows.
+2025-10-28 04:11:15,167 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 174, in run_etl
+    inserted_count = load_fact_sales(fact_rows, session)
+  File "D:\projects\Data Modeling & Storage_new\etl\load.py", line 25, in load_fact_sales
+    new_rows = [row for row in fact_rows if row["sale_id"] not in existing_ids]
+                                            ~~~^^^^^^^^^^^
+KeyError: 'sale_id'
+2025-10-28 04:11:15,169 [INFO]  Database session closed.
+2025-10-28 04:11:15,169 [INFO]  ETL job finished.
+
+2025-10-28 04:12:53,585 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:12:53,586 [INFO] Existing sync log found.
+2025-10-28 04:12:53,586 [INFO] Extracting data from CSV files...
+2025-10-28 04:12:53,592 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:12:53,595 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:12:53,598 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:12:53,601 [INFO] Loaded 5 rows from sales.csv
+2025-10-28 04:12:53,602 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:12:53,606 [INFO] Data extraction complete.
+2025-10-28 04:12:53,608 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 04:12:53,608 [INFO] Transforming and upserting dimension data...
+2025-10-28 04:12:53,821 [INFO] Sync log updated for 'categories' at 2025-10-28T04:12:53.816721
+2025-10-28 04:12:53,831 [INFO] Sync log updated for 'products' at 2025-10-28T04:12:53.827742
+2025-10-28 04:12:53,854 [INFO] Sync log updated for 'suppliers' at 2025-10-28T04:12:53.851122
+2025-10-28 04:12:53,875 [INFO] Sync log updated for 'customers' at 2025-10-28T04:12:53.872956
+2025-10-28 04:12:53,884 [INFO] Sync log updated for 'dates' at 2025-10-28T04:12:53.881333
+2025-10-28 04:12:53,885 [INFO] Dimension upserts complete.
+2025-10-28 04:12:53,885 [INFO] Preparing fact table records for load...
+2025-10-28 04:12:53,887 [INFO] Ready to insert 5 fact rows.
+2025-10-28 04:12:53,894 [INFO] No new sales to insert.
+2025-10-28 04:12:53,895 [INFO] 0 fact rows inserted/updated.
+2025-10-28 04:12:53,898 [INFO] Sync log updated for 'fact_sales' at 2025-10-28T04:12:53.895412
+2025-10-28 04:12:53,899 [INFO] Incremental ETL pipeline completed successfully.
+2025-10-28 04:12:53,900 [INFO]  Database session closed.
+2025-10-28 04:12:53,900 [INFO]  ETL job finished.
+
+2025-10-28 04:15:03,539 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:15:03,539 [INFO] Existing sync log found.
+2025-10-28 04:15:03,539 [INFO] Extracting data from CSV files...
+2025-10-28 04:15:03,546 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:15:03,548 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:15:03,550 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:15:03,552 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 04:15:03,552 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:15:03,557 [INFO] Data extraction complete.
+2025-10-28 04:15:03,560 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexes\base.py", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7081, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7089, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'last_sync_time'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 133, in run_etl
+    last_sales_sync = read_last_sync("fact_sales")
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 76, in read_last_sync
+    return row.iloc[0]["last_sync_time"]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\series.py", line 1121, in __getitem__
+    return self._get_value(key)
+           ~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\series.py", line 1237, in _get_value
+    loc = self.index.get_loc(label)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    raise KeyError(key) from err
+KeyError: 'last_sync_time'
+2025-10-28 04:15:03,604 [INFO]  Database session closed.
+2025-10-28 04:15:03,604 [INFO]  ETL job finished.
+
+2025-10-28 04:18:08,674 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:18:08,675 [INFO] Existing sync log found.
+2025-10-28 04:18:08,675 [INFO] Extracting data from CSV files...
+2025-10-28 04:18:08,681 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:18:08,683 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:18:08,685 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:18:08,687 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 04:18:08,688 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:18:08,693 [INFO] Data extraction complete.
+2025-10-28 04:18:08,695 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexes\base.py", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7081, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7089, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'last_sync_time'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 133, in run_etl
+    last_sales_sync = read_last_sync("fact_sales")
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 76, in read_last_sync
+    return row.iloc[0]["last_sync_time"]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\series.py", line 1121, in __getitem__
+    return self._get_value(key)
+           ~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\series.py", line 1237, in _get_value
+    loc = self.index.get_loc(label)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    raise KeyError(key) from err
+KeyError: 'last_sync_time'
+2025-10-28 04:18:08,703 [INFO]  Database session closed.
+2025-10-28 04:18:08,704 [INFO]  ETL job finished.
+
+2025-10-28 04:20:57,706 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:20:57,707 [INFO] Existing sync log found.
+2025-10-28 04:20:57,707 [INFO] Extracting data from CSV files...
+2025-10-28 04:20:57,713 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:20:57,715 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:20:57,717 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:20:57,720 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 04:20:57,721 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:20:57,765 [INFO] Data extraction complete.
+2025-10-28 04:20:57,765 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 130, in run_etl
+    last_sales_sync = read_last_sync("fact_sales")
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 66, in read_last_sync
+    df = pd.read_csv("sync_log.csv")
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\parsers\readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\io\common.py", line 873, in get_handle
+    handle = open(
+        handle,
+    ...<3 lines>...
+        newline="",
+    )
+FileNotFoundError: [Errno 2] No such file or directory: 'sync_log.csv'
+2025-10-28 04:20:57,773 [INFO]  Database session closed.
+2025-10-28 04:20:57,773 [INFO]  ETL job finished.
+
+2025-10-28 04:21:35,583 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:21:35,584 [INFO] Existing sync log found.
+2025-10-28 04:21:35,584 [INFO] Extracting data from CSV files...
+2025-10-28 04:21:35,590 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:21:35,593 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:21:35,595 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:21:35,597 [INFO] Loaded 5 rows from sales.csv
+2025-10-28 04:21:35,598 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:21:35,604 [INFO] Data extraction complete.
+2025-10-28 04:21:35,608 [ERROR]  Unexpected ETL error.
+Traceback (most recent call last):
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexes\base.py", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7081, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7089, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'last_sync_time'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 133, in run_etl
+    last_sales_sync = read_last_sync("fact_sales")
+  File "D:\projects\Data Modeling & Storage_new\main.py", line 76, in read_last_sync
+    return row.iloc[0]["last_sync_time"]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\series.py", line 1121, in __getitem__
+    return self._get_value(key)
+           ~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\series.py", line 1237, in _get_value
+    loc = self.index.get_loc(label)
+  File "C:\Users\DELL\AppData\Roaming\Python\Python313\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    raise KeyError(key) from err
+KeyError: 'last_sync_time'
+2025-10-28 04:21:35,616 [INFO]  Database session closed.
+2025-10-28 04:21:35,616 [INFO]  ETL job finished.
+
+2025-10-28 04:22:31,128 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:22:31,129 [INFO] Existing sync log found.
+2025-10-28 04:22:31,129 [INFO] Extracting data from CSV files...
+2025-10-28 04:22:31,136 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:22:31,139 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:22:31,141 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:22:31,144 [INFO] Loaded 5 rows from sales.csv
+2025-10-28 04:22:31,144 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:22:31,149 [INFO] Data extraction complete.
+2025-10-28 04:22:31,152 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 04:22:31,153 [INFO] Transforming and upserting dimension data...
+2025-10-28 04:22:31,427 [INFO] Sync log updated for 'categories' at 2025-10-28T04:22:31.423186
+2025-10-28 04:22:31,437 [INFO] Sync log updated for 'products' at 2025-10-28T04:22:31.434457
+2025-10-28 04:22:31,458 [INFO] Sync log updated for 'suppliers' at 2025-10-28T04:22:31.454804
+2025-10-28 04:22:31,478 [INFO] Sync log updated for 'customers' at 2025-10-28T04:22:31.474410
+2025-10-28 04:22:31,488 [INFO] Sync log updated for 'dates' at 2025-10-28T04:22:31.484064
+2025-10-28 04:22:31,489 [INFO] Dimension upserts complete.
+2025-10-28 04:22:31,489 [INFO] Preparing fact table records for load...
+2025-10-28 04:22:31,491 [INFO] Ready to insert 5 fact rows.
+2025-10-28 04:22:31,497 [INFO] No new sales to insert.
+2025-10-28 04:22:31,497 [INFO] 0 fact rows inserted/updated.
+2025-10-28 04:22:31,501 [INFO] Sync log updated for 'fact_sales' at 2025-10-28T04:22:31.498192
+2025-10-28 04:22:31,502 [INFO] Incremental ETL pipeline completed successfully.
+2025-10-28 04:22:31,503 [INFO]  Database session closed.
+2025-10-28 04:22:31,503 [INFO]  ETL job finished.
+
+2025-10-28 04:23:11,998 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 04:23:11,998 [INFO] Existing sync log found.
+2025-10-28 04:23:11,999 [INFO] Extracting data from CSV files...
+2025-10-28 04:23:12,005 [INFO] Loaded 5 rows from products.csv
+2025-10-28 04:23:12,007 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 04:23:12,009 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 04:23:12,010 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 04:23:12,011 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 04:23:12,017 [INFO] Data extraction complete.
+2025-10-28 04:23:12,022 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 04:23:12,022 [INFO] Transforming and upserting dimension data...
+2025-10-28 04:23:12,312 [INFO] Sync log updated for 'categories' at 2025-10-28T04:23:12.306805
+2025-10-28 04:23:12,324 [INFO] Sync log updated for 'products' at 2025-10-28T04:23:12.319843
+2025-10-28 04:23:12,345 [INFO] Sync log updated for 'suppliers' at 2025-10-28T04:23:12.343521
+2025-10-28 04:23:12,365 [INFO] Sync log updated for 'customers' at 2025-10-28T04:23:12.361802
+2025-10-28 04:23:12,385 [INFO] Sync log updated for 'dates' at 2025-10-28T04:23:12.381746
+2025-10-28 04:23:12,386 [INFO] Dimension upserts complete.
+2025-10-28 04:23:12,386 [INFO] Preparing fact table records for load...
+2025-10-28 04:23:12,389 [INFO] Ready to insert 6 fact rows.
+2025-10-28 04:23:12,413 [INFO] Inserted 1 new fact records.
+2025-10-28 04:23:12,413 [INFO] 1 fact rows inserted/updated.
+2025-10-28 04:23:12,417 [INFO] Sync log updated for 'fact_sales' at 2025-10-28T04:23:12.414234
+2025-10-28 04:23:12,418 [INFO] Incremental ETL pipeline completed successfully.
+2025-10-28 04:23:12,418 [INFO]  Database session closed.
+2025-10-28 04:23:12,419 [INFO]  ETL job finished.
+
+2025-10-28 15:52:54,488 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 15:52:54,489 [INFO] Existing sync log found.
+2025-10-28 15:52:54,489 [INFO] Extracting data from CSV files...
+2025-10-28 15:52:54,493 [INFO] Loaded 5 rows from products.csv
+2025-10-28 15:52:54,495 [INFO] Loaded 3 rows from suppliers.csv
+2025-10-28 15:52:54,496 [INFO] Loaded 3 rows from customers.csv
+2025-10-28 15:52:54,497 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 15:52:54,500 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 15:52:54,537 [INFO] Data extraction complete.
+2025-10-28 15:52:54,541 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 15:52:54,541 [INFO] Transforming and upserting dimension data...
+2025-10-28 15:52:54,675 [INFO] Sync log updated for 'categories' at 2025-10-28T15:52:54.670053
+2025-10-28 15:52:54,681 [INFO] Sync log updated for 'products' at 2025-10-28T15:52:54.679166
+2025-10-28 15:52:54,697 [INFO] Sync log updated for 'suppliers' at 2025-10-28T15:52:54.695630
+2025-10-28 15:52:54,708 [INFO] Sync log updated for 'customers' at 2025-10-28T15:52:54.706416
+2025-10-28 15:52:54,714 [INFO] Sync log updated for 'dates' at 2025-10-28T15:52:54.712040
+2025-10-28 15:52:54,714 [INFO] Dimension upserts complete.
+2025-10-28 15:52:54,714 [INFO] Preparing fact table records for load...
+2025-10-28 15:52:54,717 [INFO] Ready to insert 6 fact rows.
+2025-10-28 15:52:54,720 [INFO] No new sales to insert.
+2025-10-28 15:52:54,720 [INFO] 0 fact rows inserted/updated.
+2025-10-28 15:52:54,722 [INFO] Sync log updated for 'fact_sales' at 2025-10-28T15:52:54.720687
+2025-10-28 15:52:54,723 [INFO] Incremental ETL pipeline completed successfully.
+2025-10-28 15:52:54,724 [INFO]  Database session closed.
+2025-10-28 15:52:54,724 [INFO]  ETL job finished.
+
+2025-10-28 15:55:12,114 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 15:55:12,115 [INFO] Existing sync log found.
+2025-10-28 15:55:12,115 [INFO] Extracting data from CSV files...
+2025-10-28 15:55:12,120 [INFO] Loaded 6 rows from products.csv
+2025-10-28 15:55:12,122 [INFO] Loaded 4 rows from suppliers.csv
+2025-10-28 15:55:12,124 [INFO] Loaded 4 rows from customers.csv
+2025-10-28 15:55:12,126 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 15:55:12,126 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 15:55:12,131 [INFO] Data extraction complete.
+2025-10-28 15:55:12,133 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 15:55:12,133 [INFO] Transforming and upserting dimension data...
+2025-10-28 15:55:12,265 [INFO] Sync log updated for 'categories' at 2025-10-28T15:55:12.262210
+2025-10-28 15:55:12,275 [INFO] Sync log updated for 'products' at 2025-10-28T15:55:12.273881
+2025-10-28 15:55:12,294 [INFO] Sync log updated for 'suppliers' at 2025-10-28T15:55:12.292098
+2025-10-28 15:55:12,311 [INFO] Sync log updated for 'customers' at 2025-10-28T15:55:12.309566
+2025-10-28 15:55:12,316 [INFO] Sync log updated for 'dates' at 2025-10-28T15:55:12.314085
+2025-10-28 15:55:12,316 [INFO] Dimension upserts complete.
+2025-10-28 15:55:12,316 [INFO] Preparing fact table records for load...
+2025-10-28 15:55:12,318 [INFO] Ready to insert 6 fact rows.
+2025-10-28 15:55:12,321 [INFO] No new sales to insert.
+2025-10-28 15:55:12,321 [INFO] 0 fact rows inserted/updated.
+2025-10-28 15:55:12,324 [INFO] Sync log updated for 'fact_sales' at 2025-10-28T15:55:12.321843
+2025-10-28 15:55:12,325 [INFO] Incremental ETL pipeline completed successfully.
+2025-10-28 15:55:12,325 [INFO]  Database session closed.
+2025-10-28 15:55:12,325 [INFO]  ETL job finished.
+
+2025-10-28 15:56:33,170 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 15:56:33,171 [INFO] Existing sync log found.
+2025-10-28 15:56:33,171 [INFO] Extracting data from CSV files...
+2025-10-28 15:56:33,175 [INFO] Loaded 6 rows from products.csv
+2025-10-28 15:56:33,178 [INFO] Loaded 4 rows from suppliers.csv
+2025-10-28 15:56:33,180 [INFO] Loaded 4 rows from customers.csv
+2025-10-28 15:56:33,182 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 15:56:33,183 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 15:56:33,186 [INFO] Data extraction complete.
+2025-10-28 15:56:33,189 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 15:56:33,189 [INFO] Transforming and upserting dimension data...
+2025-10-28 15:56:33,294 [INFO] Sync log updated for 'categories' at 2025-10-28T15:56:33.291888
+2025-10-28 15:56:33,300 [INFO] Sync log updated for 'products' at 2025-10-28T15:56:33.298272
+2025-10-28 15:56:33,312 [INFO] Sync log updated for 'suppliers' at 2025-10-28T15:56:33.310689
+2025-10-28 15:56:33,323 [INFO] Sync log updated for 'customers' at 2025-10-28T15:56:33.321592
+2025-10-28 15:56:33,328 [INFO] Sync log updated for 'dates' at 2025-10-28T15:56:33.326366
+2025-10-28 15:56:33,328 [INFO] Dimension upserts complete.
+2025-10-28 15:56:33,329 [INFO] Preparing fact table records for load...
+2025-10-28 15:56:33,331 [INFO] Ready to insert 6 fact rows.
+2025-10-28 15:56:33,335 [INFO] No new sales to insert.
+2025-10-28 15:56:33,335 [INFO] 0 fact rows inserted/updated.
+2025-10-28 15:56:33,338 [INFO] Sync log updated for 'fact_sales' at 2025-10-28T15:56:33.335768
+2025-10-28 15:56:33,338 [INFO] Incremental ETL pipeline completed successfully.
+2025-10-28 15:56:33,339 [INFO]  Database session closed.
+2025-10-28 15:56:33,339 [INFO]  ETL job finished.
+
+2025-10-28 16:04:53,341 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 16:04:53,341 [INFO] Existing sync log found.
+2025-10-28 16:04:53,342 [INFO] Extracting data from CSV files...
+2025-10-28 16:04:53,346 [INFO] Loaded 6 rows from products.csv
+2025-10-28 16:04:53,348 [INFO] Loaded 4 rows from suppliers.csv
+2025-10-28 16:04:53,349 [INFO] Loaded 4 rows from customers.csv
+2025-10-28 16:04:53,351 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 16:04:53,351 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 16:04:53,354 [INFO] Data extraction complete.
+2025-10-28 16:04:53,356 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 16:04:53,356 [INFO] Transforming and upserting dimension data...
+2025-10-28 16:04:53,461 [INFO] Sync log updated for 'categories' at 2025-10-28T16:04:53.458811
+2025-10-28 16:04:53,467 [INFO] Sync log updated for 'products' at 2025-10-28T16:04:53.465304
+2025-10-28 16:04:53,479 [INFO] Sync log updated for 'suppliers' at 2025-10-28T16:04:53.477562
+2025-10-28 16:04:53,491 [INFO] Sync log updated for 'customers' at 2025-10-28T16:04:53.489135
+2025-10-28 16:04:53,495 [INFO] Sync log updated for 'dates' at 2025-10-28T16:04:53.493874
+2025-10-28 16:04:53,496 [INFO] Dimension upserts complete.
+2025-10-28 16:04:53,496 [INFO] Preparing fact table records for load...
+2025-10-28 16:04:53,498 [INFO] Ready to insert 6 fact rows.
+2025-10-28 16:04:53,501 [INFO] No new sales to insert.
+2025-10-28 16:04:53,501 [INFO] 0 fact rows inserted/updated.
+2025-10-28 16:04:53,504 [INFO] Sync log updated for 'fact_sales' at 2025-10-28T16:04:53.501985
+2025-10-28 16:04:53,505 [INFO] Incremental ETL pipeline completed successfully.
+2025-10-28 16:04:53,505 [INFO]  Database session closed.
+2025-10-28 16:04:53,505 [INFO]  ETL job finished.
+
+2025-10-28 16:05:12,875 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-10-28 16:05:12,875 [INFO] Existing sync log found.
+2025-10-28 16:05:12,875 [INFO] Extracting data from CSV files...
+2025-10-28 16:05:12,880 [INFO] Loaded 6 rows from products.csv
+2025-10-28 16:05:12,881 [INFO] Loaded 4 rows from suppliers.csv
+2025-10-28 16:05:12,882 [INFO] Loaded 4 rows from customers.csv
+2025-10-28 16:05:12,884 [INFO] Loaded 6 rows from sales.csv
+2025-10-28 16:05:12,884 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-10-28 16:05:12,887 [INFO] Data extraction complete.
+2025-10-28 16:05:12,888 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-10-28 16:05:12,888 [INFO] Transforming and upserting dimension data...
+2025-10-28 16:05:12,996 [INFO] Sync log updated for 'categories' at 2025-10-28T16:05:12.993302
+2025-10-28 16:05:13,001 [INFO] Sync log updated for 'products' at 2025-10-28T16:05:12.999866
+2025-10-28 16:05:13,012 [INFO] Sync log updated for 'suppliers' at 2025-10-28T16:05:13.010267
+2025-10-28 16:05:13,023 [INFO] Sync log updated for 'customers' at 2025-10-28T16:05:13.021594
+2025-10-28 16:05:13,028 [INFO] Sync log updated for 'dates' at 2025-10-28T16:05:13.026137
+2025-10-28 16:05:13,028 [INFO] Dimension upserts complete.
+2025-10-28 16:05:13,028 [INFO] Preparing fact table records for load...
+2025-10-28 16:05:13,030 [INFO] Ready to insert 6 fact rows.
+2025-10-28 16:05:13,033 [INFO] No new sales to insert.
+2025-10-28 16:05:13,033 [INFO] 0 fact rows inserted/updated.
+2025-10-28 16:05:13,035 [INFO] Sync log updated for 'fact_sales' at 2025-10-28T16:05:13.033772
+2025-10-28 16:05:13,036 [INFO] Incremental ETL pipeline completed successfully.
+2025-10-28 16:05:13,037 [INFO]  Database session closed.
+2025-10-28 16:05:13,037 [INFO]  ETL job finished.
+
+2025-11-03 13:03:18,798 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-11-03 13:03:18,799 [INFO] Existing sync log found.
+2025-11-03 13:03:18,799 [INFO] Extracting data from CSV files...
+2025-11-03 13:03:18,806 [INFO] Loaded 6 rows from products.csv
+2025-11-03 13:03:18,809 [INFO] Loaded 4 rows from suppliers.csv
+2025-11-03 13:03:18,811 [INFO] Loaded 4 rows from customers.csv
+2025-11-03 13:03:18,816 [INFO] Loaded 6 rows from sales.csv
+2025-11-03 13:03:18,817 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-11-03 13:03:18,823 [INFO] Data extraction complete.
+2025-11-03 13:03:18,826 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-11-03 13:03:18,826 [INFO] Transforming and upserting dimension data...
+2025-11-03 13:03:19,159 [INFO] Sync log updated for 'categories' at 2025-11-03T13:03:19.153534
+2025-11-03 13:03:19,171 [INFO] Sync log updated for 'products' at 2025-11-03T13:03:19.168185
+2025-11-03 13:03:19,196 [INFO] Sync log updated for 'suppliers' at 2025-11-03T13:03:19.192801
+2025-11-03 13:03:19,217 [INFO] Sync log updated for 'customers' at 2025-11-03T13:03:19.214199
+2025-11-03 13:03:19,226 [INFO] Sync log updated for 'dates' at 2025-11-03T13:03:19.223301
+2025-11-03 13:03:19,227 [INFO] Dimension upserts complete.
+2025-11-03 13:03:19,228 [INFO] Preparing fact table records for load...
+2025-11-03 13:03:19,231 [INFO] Ready to insert 6 fact rows.
+2025-11-03 13:03:19,236 [INFO] No new sales to insert.
+2025-11-03 13:03:19,236 [INFO] 0 fact rows inserted/updated.
+2025-11-03 13:03:19,240 [INFO] Sync log updated for 'fact_sales' at 2025-11-03T13:03:19.236851
+2025-11-03 13:03:19,241 [INFO] Incremental ETL pipeline completed successfully.
+2025-11-03 13:03:19,241 [INFO]  Database session closed.
+2025-11-03 13:03:19,241 [INFO]  ETL job finished.
+
+2025-11-10 18:02:44,948 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-11-10 18:02:44,949 [INFO] Existing sync log found.
+2025-11-10 18:02:44,949 [INFO] Extracting data from CSV files...
+2025-11-10 18:02:44,975 [INFO] Loaded 6 rows from products.csv
+2025-11-10 18:02:44,980 [INFO] Loaded 4 rows from suppliers.csv
+2025-11-10 18:02:44,982 [INFO] Loaded 4 rows from customers.csv
+2025-11-10 18:02:44,986 [INFO] Loaded 6 rows from sales.csv
+2025-11-10 18:02:44,987 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-11-10 18:02:44,999 [INFO] Data extraction complete.
+2025-11-10 18:02:45,002 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-11-10 18:02:45,002 [INFO] Transforming and upserting dimension data...
+2025-11-10 18:02:45,457 [INFO] Sync log updated for 'categories' at 2025-11-10T18:02:45.448236
+2025-11-10 18:02:45,475 [INFO] Sync log updated for 'products' at 2025-11-10T18:02:45.468579
+2025-11-10 18:02:45,518 [INFO] Sync log updated for 'suppliers' at 2025-11-10T18:02:45.513906
+2025-11-10 18:02:45,546 [INFO] Sync log updated for 'customers' at 2025-11-10T18:02:45.541695
+2025-11-10 18:02:45,554 [INFO] Sync log updated for 'dates' at 2025-11-10T18:02:45.552164
+2025-11-10 18:02:45,555 [INFO] Dimension upserts complete.
+2025-11-10 18:02:45,555 [INFO] Preparing fact table records for load...
+2025-11-10 18:02:45,558 [INFO] Ready to insert 6 fact rows.
+2025-11-10 18:02:45,566 [INFO] No new sales to insert.
+2025-11-10 18:02:45,567 [INFO] 0 fact rows inserted/updated.
+2025-11-10 18:02:45,571 [INFO] Sync log updated for 'fact_sales' at 2025-11-10T18:02:45.567699
+2025-11-10 18:02:45,572 [INFO] Incremental ETL pipeline completed successfully.
+2025-11-10 18:02:45,573 [INFO]  Database session closed.
+2025-11-10 18:02:45,573 [INFO]  ETL job finished.
+
+2025-11-10 18:34:58,481 [INFO] Starting Incremental ETL Pipeline for Data Warehouse
+2025-11-10 18:34:58,482 [INFO] Existing sync log found.
+2025-11-10 18:34:58,482 [INFO] Extracting data from CSV files...
+2025-11-10 18:34:58,491 [INFO] Loaded 6 rows from products.csv
+2025-11-10 18:34:58,493 [INFO] Loaded 4 rows from suppliers.csv
+2025-11-10 18:34:58,495 [INFO] Loaded 4 rows from customers.csv
+2025-11-10 18:34:58,498 [INFO] Loaded 6 rows from sales.csv
+2025-11-10 18:34:58,500 [WARNING] 'total_amount' missing — calculating using quantity × product unit_price (approximation).
+2025-11-10 18:34:58,506 [INFO] Data extraction complete.
+2025-11-10 18:34:58,508 [WARNING]  No 'last_modified' column found in sales.csv — full reload assumed.
+2025-11-10 18:34:58,508 [INFO] Transforming and upserting dimension data...
+2025-11-10 18:34:58,736 [INFO] Sync log updated for 'categories' at 2025-11-10T18:34:58.733890
+2025-11-10 18:34:58,743 [INFO] Sync log updated for 'products' at 2025-11-10T18:34:58.741852
+2025-11-10 18:34:58,762 [INFO] Sync log updated for 'suppliers' at 2025-11-10T18:34:58.759806
+2025-11-10 18:34:58,775 [INFO] Sync log updated for 'customers' at 2025-11-10T18:34:58.773448
+2025-11-10 18:34:58,781 [INFO] Sync log updated for 'dates' at 2025-11-10T18:34:58.778877
+2025-11-10 18:34:58,781 [INFO] Dimension upserts complete.
+2025-11-10 18:34:58,781 [INFO] Preparing fact table records for load...
+2025-11-10 18:34:58,783 [INFO] Ready to insert 6 fact rows.
+2025-11-10 18:34:58,787 [INFO] No new sales to insert.
+2025-11-10 18:34:58,787 [INFO] 0 fact rows inserted/updated.
+2025-11-10 18:34:58,790 [INFO] Sync log updated for 'fact_sales' at 2025-11-10T18:34:58.787994
+2025-11-10 18:34:58,791 [INFO] Incremental ETL pipeline completed successfully.
+2025-11-10 18:34:58,791 [INFO]  Database session closed.
+2025-11-10 18:34:58,791 [INFO]  ETL job finished.
+
